@@ -23,7 +23,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = 'django-insecure-*9l$@qbsvnsh_itcfj!cccthid6mycl50b$eui66p(+(j*9(+='
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = False
+DEBUG = True
 
 
 
@@ -77,14 +77,11 @@ WSGI_APPLICATION = 'backend.wsgi.application'
 
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.postgresql',
-        'NAME': 'studentdb',        # your db name
-        'USER': 'studentuser',      # your db user
-        'PASSWORD': '807511', # your db password
-        'HOST': 'localhost',
-        'PORT': '5432',             # default PostgreSQL port
+        'ENGINE': 'django.db.backends.sqlite3',
+        'NAME': BASE_DIR / 'mbdb/db.sqlite3',  # Database file will be created in your project folder
     }
 }
+
 
 
 
@@ -120,8 +117,12 @@ USE_TZ = True
 
 CORS_ALLOW_ALL_ORIGINS = True 
 
-ALLOWED_HOSTS = ['31.97.237.162', 'sabeelvmukkam.shop', 'www.sabeelvmukkam.shop']
+# ALLOWED_HOSTS = ['31.97.237.162', 'sabeelvmukkam.shop', 'www.sabeelvmukkam.shop']
+ALLOWED_HOSTS = ["*"]
 
+REST_FRAMEWORK = {
+    'DEFAULT_RENDERER_CLASSES': ('rest_framework.renderers.JSONRenderer',)
+}
 
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/5.2/howto/static-files/
