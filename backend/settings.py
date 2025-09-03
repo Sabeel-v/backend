@@ -117,7 +117,6 @@ USE_TZ = True
 
 CORS_ALLOW_ALL_ORIGINS = True 
 
-# ALLOWED_HOSTS = ['31.97.237.162', 'sabeelvmukkam.shop', 'www.sabeelvmukkam.shop']
 ALLOWED_HOSTS = ["*"]
 
 REST_FRAMEWORK = {
